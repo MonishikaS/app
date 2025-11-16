@@ -292,10 +292,15 @@ async def update_ticket(
     update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
     
     # If assigning to someone, get their name
-    if 'assigned_to' in update_data and update_data['assigned_to']:
-        assigned_user = await db.users.find_one({"id": update_data['assigned_to']})
-        if assigned_user:
-            update_data['assigned_to_name'] = assigned_user['full_name']
+    if 'assigned_to' in update_data:
+        if update_data['assigned_to']:
+            assigned_user = await db.users.find_one({"id": update_data['assigned_to']})
+            if assigned_user:
+                update_data['assigned_to_name'] = assigned_user['full_name']
+        else:
+            # Clear assignment
+            update_data['assigned_to'] = None
+            update_data['assigned_to_name'] = None
     
     await db.tickets.update_one({"id": ticket_id}, {"$set": update_data})
     
