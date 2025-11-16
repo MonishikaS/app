@@ -84,7 +84,12 @@ export default function TicketDetail({ user, onLogout }) {
 
   const handleUpdateTicket = async () => {
     try {
-      await api.patch(`/tickets/${id}`, editData);
+      const updatePayload = { ...editData };
+      // Convert "unassigned" to empty string for backend
+      if (updatePayload.assigned_to === 'unassigned') {
+        updatePayload.assigned_to = '';
+      }
+      await api.patch(`/tickets/${id}`, updatePayload);
       toast.success('Ticket updated!');
       setEditDialogOpen(false);
       fetchTicket();
