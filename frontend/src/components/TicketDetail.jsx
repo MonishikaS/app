@@ -322,7 +322,7 @@ export default function TicketDetail({ user, onLogout }) {
                     <SelectValue placeholder="Select user" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Unassigned</SelectItem>
+                    <SelectItem value="unassigned">Unassigned</SelectItem>
                     {users.map((u) => (
                       <SelectItem key={u.id} value={u.id}>{u.full_name} ({u.role})</SelectItem>
                     ))}
