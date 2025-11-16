@@ -41,7 +41,7 @@ export default function TicketDetail({ user, onLogout }) {
         description: response.data.description,
         status: response.data.status,
         priority: response.data.priority,
-        assigned_to: response.data.assigned_to || ''
+        assigned_to: response.data.assigned_to || 'unassigned'
       });
     } catch (error) {
       toast.error('Failed to load ticket');
